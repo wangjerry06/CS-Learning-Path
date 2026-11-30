@@ -238,6 +238,8 @@ CS-Learning-Path/
 │   └── leetcode82.cpp         # LeetCode 82. Remove Duplicates from Sorted List II（dummy 哨兵挂在 head 前，prev 只在确认「下一个节点不重复」后才前移；一旦 cur 与 cur->next 同值就记下该值，把整段同值节点连删干净再接回 prev->next，删完不移动 prev，留着再校验下一个）
 ├── 2026-11-29/
 │   └── leetcode61.cpp         # LeetCode 61. Rotate List（先把整条链串成环、边走边用 unordered_map 记下第 i 个节点，k%=n 后在「第 n-k 个节点」处断环，新头取第 n-k+1 个；k%n==0 直接返回原链，空链或 k==0 入口提前 return）
+├── 2026-11-30/
+│   └── leetcode86.cpp         # LeetCode 86. Partition List（dummy 哨兵挂在 head 前当 p 的前驱，另起一条 tail 空链专门收「>= x」的节点：扫到就把它从原链上摘下接到 tail 后面、q 跟着前移，否则 p 自己往前走；原链只留「< x」的节点，扫完把 tail 那条链整条接在原链尾巴上，两段各自保序）
 ├── .vscode/
 │   └── tasks.json           # VS Code 构建任务（clang++）
 ├── .gitignore
@@ -333,6 +335,7 @@ printf 'ab\ncde\n' | ./leetcode1768   # 或者管道喂输入
 | 2026-11-27 | [224. Basic Calculator](https://leetcode.com/problems/basic-calculator/) |
 | 2026-11-28 | [82. Remove Duplicates from Sorted List II](https://leetcode.com/problems/remove-duplicates-from-sorted-list-ii/) |
 | 2026-11-29 | [61. Rotate List](https://leetcode.com/problems/rotate-list/) |
+| 2026-11-30 | [86. Partition List](https://leetcode.com/problems/partition-list/) |
 
 ## 提交习惯
 
