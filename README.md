@@ -244,6 +244,8 @@ CS-Learning-Path/
 │   └── leetcode146.cpp      # LeetCode 146. LRU Cache（dummy 哨兵当链头、tail 指针始终指向最近使用的节点，vector 按 key 直存节点指针做 O(1) 定位；get 命中就把该节点从链上摘下来接到 tail 后面，put 命中只改值再挪到 tail，未命中且容量已满则先删 dummy.next（真正的最久未用）并清掉它的索引、再追加新节点。deletor 里按「被删节点是不是尾」分别维护 tail，摘链与 delete 一步做完；只有链表一个节点时 tail 退回 dummy）
 ├── 2026-12-2/               # ⚠️ 目录名月日未补零（实际为 2026-12-02），按当时实际路径记录
 │   └── leetcode101.cpp      # LeetCode 101. Symmetric Tree（递归配对：check(L,R) 先两个出口兜空节点——都空为真、一空一不空为假，再比当前两节点值，最后外侧配外侧 check(L->left,R->right) 与内侧配内侧 check(L->right,R->left) 用 && 串起来；根节点自身那条对称轴不进递归，只把 root->left 与 root->right 交给 check）
+├── 2026-12-3/               # ⚠️ 目录名月日未补零（实际为 2026-12-03），按当时实际路径记录
+│   └── leetcode105.cpp      # LeetCode 105. Construct Binary Tree from Preorder and Inorder Traversal（递归三参定位：build(pre,in,p,l,n) 里 p 指子树根在前序中的位置、l 指该子树在中序中的起点、n 是该子树节点数；先 new 出根 pre[p]，再在 inorder[l..l+n) 里线性找它的位置得到左子树大小 k，左子树传 (p+1, l, k)、右子树传 (p+1+k, l+1+k, n-1-k)。n==0 是唯一出口，空树与空孩子都靠它兜住）
 ├── .vscode/
 │   └── tasks.json           # VS Code 构建任务（clang++）
 ├── .gitignore
@@ -342,6 +344,7 @@ printf 'ab\ncde\n' | ./leetcode1768   # 或者管道喂输入
 | 2026-11-30 | [86. Partition List](https://leetcode.com/problems/partition-list/) |
 | 2026-12-01 | [146. LRU Cache](https://leetcode.com/problems/lru-cache/) |
 | 2026-12-02 | [101. Symmetric Tree](https://leetcode.com/problems/symmetric-tree/) |
+| 2026-12-03 | [105. Construct Binary Tree from Preorder and Inorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) |
 
 ## 提交习惯
 
