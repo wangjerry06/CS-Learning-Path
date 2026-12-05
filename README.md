@@ -248,6 +248,8 @@ CS-Learning-Path/
 │   └── leetcode105.cpp      # LeetCode 105. Construct Binary Tree from Preorder and Inorder Traversal（递归三参定位：build(pre,in,p,l,n) 里 p 指子树根在前序中的位置、l 指该子树在中序中的起点、n 是该子树节点数；先 new 出根 pre[p]，再在 inorder[l..l+n) 里线性找它的位置得到左子树大小 k，左子树传 (p+1, l, k)、右子树传 (p+1+k, l+1+k, n-1-k)。n==0 是唯一出口，空树与空孩子都靠它兜住）
 ├── 2026-12-4/               # ⚠️ 目录名月日未补零（实际为 2026-12-04），按当时实际路径记录
 │   └── leetcode106.cpp      # LeetCode 106. Construct Binary Tree from Inorder and Postorder Traversal（与 105 同一套三参骨架，只把「根在哪」换了个方向：根取后序本段末位 post[p+n-1] 而不是段首；找到左子树大小 k 后，左子树传 (p, l, k)——后序起点不动，因为左子树恰好占本段后序最前面 k 个，右子树才是 (p+k, l+k+1, n-k-1)。n==0 兜空）
+├── 2026-12-5/               # ⚠️ 目录名月日未补零（实际为 2026-12-05），按当时实际路径记录
+│   └── leetcode117.cpp      # LeetCode 117. Populating Next Right Pointers in Each Node II（按层 BFS 两段式：deque q 里只放当前这一层的节点，成员 k 记本层节点数；每轮 _connect 先 pop 出 k 个，第一个当 p，每 pop 一个就把它的左右孩子 push_back 到队尾、同时用 t 累加孩子个数，并把 p->next 依次指向本层下一个，本层最后一个 p->next=NULL，收尾 k=t 把「下一层有多少个」交给下一轮。空树入口直接 return，最后一层 t==0 队空自然停）
 ├── .vscode/
 │   └── tasks.json           # VS Code 构建任务（clang++）
 ├── .gitignore
@@ -348,6 +350,7 @@ printf 'ab\ncde\n' | ./leetcode1768   # 或者管道喂输入
 | 2026-12-02 | [101. Symmetric Tree](https://leetcode.com/problems/symmetric-tree/) |
 | 2026-12-03 | [105. Construct Binary Tree from Preorder and Inorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/) |
 | 2026-12-04 | [106. Construct Binary Tree from Inorder and Postorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/) |
+| 2026-12-05 | [117. Populating Next Right Pointers in Each Node II](https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/) |
 
 ## 提交习惯
 
