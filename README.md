@@ -252,6 +252,9 @@ CS-Learning-Path/
 │   └── leetcode117.cpp      # LeetCode 117. Populating Next Right Pointers in Each Node II（按层 BFS 两段式：deque q 里只放当前这一层的节点，成员 k 记本层节点数；每轮 _connect 先 pop 出 k 个，第一个当 p，每 pop 一个就把它的左右孩子 push_back 到队尾、同时用 t 累加孩子个数，并把 p->next 依次指向本层下一个，本层最后一个 p->next=NULL，收尾 k=t 把「下一层有多少个」交给下一轮。空树入口直接 return，最后一层 t==0 队空自然停）
 ├── 2026-12-6/               # ⚠️ 目录名月日未补零（实际为 2026-12-06），按当时实际路径记录
 │   └── leetcode114.cpp      # LeetCode 114. Flatten Binary Tree to Linked List（逆后序一趟：flatTree(root,tail) 先递归展平右子树、再递归展平左子树，回头把 root->right 指向已经接好的 tail、root->left 置空、再把 tail 前移到 root——从后往前接，每层返回时 tail 恰好是「本层之后所有节点串成的右链头」；flatten 只负责把 tail 置空后调入口，空树由 root==nullptr 出口兜住）
+├── 2026-12-7/               # ⚠️ 目录名月日未补零（实际为 2026-12-07），按当时实际路径记录
+│   ├── leetcode112.cpp      # LeetCode 112. Path Sum（向下传累积和：pathSum(root, prevSum) 只在叶子判 prevSum+root->val 是否等于 target，非叶只把 sum 往两个孩子传；成员 res 当旗标，入口先置 false 并用 res==true 做短路出口，空树直接返回 false）
+│   └── leetcode129.cpp      # LeetCode 129. Sum Root to Leaf Numbers（同款骨架，把「加法累积」换成「十进制拼接」：sum=prevSum*10+root->val，到叶子把这条路的值累加进 res 再 return，非叶继续往下传；入口 res=0，空树由 root==nullptr 出口兜住返回 0）
 ├── .vscode/
 │   └── tasks.json           # VS Code 构建任务（clang++）
 ├── .gitignore
@@ -354,6 +357,7 @@ printf 'ab\ncde\n' | ./leetcode1768   # 或者管道喂输入
 | 2026-12-04 | [106. Construct Binary Tree from Inorder and Postorder Traversal](https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/) |
 | 2026-12-05 | [117. Populating Next Right Pointers in Each Node II](https://leetcode.com/problems/populating-next-right-pointers-in-each-node-ii/) |
 | 2026-12-06 | [114. Flatten Binary Tree to Linked List](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/) |
+| 2026-12-07 | [112. Path Sum](https://leetcode.com/problems/path-sum/)、[129. Sum Root to Leaf Numbers](https://leetcode.com/problems/sum-root-to-leaf-numbers/) |
 
 ## 提交习惯
 
