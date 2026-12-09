@@ -257,6 +257,8 @@ CS-Learning-Path/
 │   └── leetcode129.cpp      # LeetCode 129. Sum Root to Leaf Numbers（同款骨架，把「加法累积」换成「十进制拼接」：sum=prevSum*10+root->val，到叶子把这条路的值累加进 res 再 return，非叶继续往下传；入口 res=0，空树由 root==nullptr 出口兜住返回 0）
 ├── 2026-12-8/               # ⚠️ 目录名月日未补零（实际为 2026-12-08），按当时实际路径记录
 │   └── leetcode124.cpp      # LeetCode 124. Binary Tree Maximum Path Sum（递归返回「单臂最大增益」upSum=root->val+max(max(L,0),max(R,0))，只挑一边好让父节点接上；双臂穿过根的 throughSum=root->val+max(L,0)+max(R,0) 只用来打擂台更新成员 mSum，不往上传；mSum 初值 INT_MIN 防全负树被 0 冒充答案）
+├── 2026-12-9/               # ⚠️ 目录名月日未补零（实际为 2026-12-09），按当时实际路径记录
+│   └── leetcode173.cpp      # LeetCode 173. Binary Search Tree Iterator（中序迭代器：构造时 updateSt(root) 把整条左链压栈，栈顶就是当前最小；next() 取栈顶、pop、再对它的右子树调 updateSt——压的正是右子树的最左链，这是中序「左-根-右」的程序化推进；hasNext 只看栈空与否。每次 next 均摊 O(1)，额外空间 O(h)）
 ├── .vscode/
 │   └── tasks.json           # VS Code 构建任务（clang++）
 ├── .gitignore
@@ -361,6 +363,7 @@ printf 'ab\ncde\n' | ./leetcode1768   # 或者管道喂输入
 | 2026-12-06 | [114. Flatten Binary Tree to Linked List](https://leetcode.com/problems/flatten-binary-tree-to-linked-list/) |
 | 2026-12-07 | [112. Path Sum](https://leetcode.com/problems/path-sum/)、[129. Sum Root to Leaf Numbers](https://leetcode.com/problems/sum-root-to-leaf-numbers/) |
 | 2026-12-08 | [124. Binary Tree Maximum Path Sum](https://leetcode.com/problems/binary-tree-maximum-path-sum/) |
+| 2026-12-09 | [173. Binary Search Tree Iterator](https://leetcode.com/problems/binary-search-tree-iterator/) |
 
 ## 提交习惯
 
