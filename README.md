@@ -267,6 +267,8 @@ CS-Learning-Path/
 │   └── leetcode199.cpp      # LeetCode 199. Binary Tree Right Side View（先右后左的 DFS，参数 n 记当前深度、从 1 起；res.size() < n 说明这一层还没有人报到，那就把当前节点的值 push 进去——右子树优先保证每层第一个访问到的就是最右侧节点，之后的同层节点 size 已达标自动跳过；入口先 res.clear() 清掉上一次调用的残留）
 ├── 2026-12-13/
 │   └── leetcode637.cpp      # LeetCode 637. Average of Levels in Binary Tree（层序 BFS：外层 while 每轮正好吃完整整一层，n 是「本层人数」、m 是「下一层人数」且每轮重置为 0——不是沿用 n 往上累加；每轮 sum/n 出本层均值后 n=m，末层孩子数为 0 时 n=0 自然收敛。sum 用 double 累加，宽层 4096 个 2^31 也不回绕）
+├── 2026-12-14/
+│   └── leetcode102.cpp      # LeetCode 102. Binary Tree Level Order Traversal（层序 BFS：deque 当队列，每轮先 n=q.size() 把本层人数定住，vector<int> level(n) 预分配，循环 n 次取队首记值、pop_front、左右孩子非空才入队，整层收完再 push_back；空树在入口 if(root==nullptr) 直接 return 空结果，前面那句 q.push_back(root) 塞进的 nullptr 不会被读到）
 ├── .vscode/
 │   └── tasks.json           # VS Code 构建任务（clang++）
 ├── .gitignore
@@ -376,6 +378,7 @@ printf 'ab\ncde\n' | ./leetcode1768   # 或者管道喂输入
 | 2026-12-11 | [236. Lowest Common Ancestor of a Binary Tree](https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/) |
 | 2026-12-12 | [199. Binary Tree Right Side View](https://leetcode.com/problems/binary-tree-right-side-view/) |
 | 2026-12-13 | [637. Average of Levels in Binary Tree](https://leetcode.com/problems/average-of-levels-in-binary-tree/) |
+| 2026-12-14 | [102. Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/) |
 
 ## 提交习惯
 
