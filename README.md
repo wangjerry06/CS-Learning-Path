@@ -271,6 +271,8 @@ CS-Learning-Path/
 │   └── leetcode102.cpp      # LeetCode 102. Binary Tree Level Order Traversal（层序 BFS：deque 当队列，每轮先 n=q.size() 把本层人数定住，vector<int> level(n) 预分配，循环 n 次取队首记值、pop_front、左右孩子非空才入队，整层收完再 push_back；空树在入口 if(root==nullptr) 直接 return 空结果，前面那句 q.push_back(root) 塞进的 nullptr 不会被读到）
 ├── 2026-12-15/
 │   └── leetcode103.cpp      # LeetCode 103. Binary Tree Zigzag Level Order Traversal（锯齿层序：deque 两端配 bool dir 交替读写——dir=true 从队尾吃、孩子先左后右 push_front；dir=false 从队首吃、孩子先右后左 push_back；每轮 n=q.size() 先定住本层人数，吃完 flip dir）
+├── 2026-12-16/
+│   └── leetcode530.cpp      # LeetCode 530. Minimum Absolute Difference in BST（DFS 后序带回子树最小/最大值 mn、mx：BST 中序有序，最小差值只可能出现在「左子树内部」「根与左子树最大」「根与右子树最小」「右子树内部」四处，边递归边用 min(res, root->val-lmx) / min(res, rmn-root->val) 更新；res 初值 INT_MAX，单节点树返回 INT_MAX）
 ├── .vscode/
 │   └── tasks.json           # VS Code 构建任务（clang++）
 ├── .gitignore
@@ -382,6 +384,7 @@ printf 'ab\ncde\n' | ./leetcode1768   # 或者管道喂输入
 | 2026-12-13 | [637. Average of Levels in Binary Tree](https://leetcode.com/problems/average-of-levels-in-binary-tree/) |
 | 2026-12-14 | [102. Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/) |
 | 2026-12-15 | [103. Binary Tree Zigzag Level Order Traversal](https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/) |
+| 2026-12-16 | [530. Minimum Absolute Difference in BST](https://leetcode.com/problems/minimum-absolute-difference-in-bst/) |
 
 ## 提交习惯
 
