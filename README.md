@@ -273,6 +273,8 @@ CS-Learning-Path/
 │   └── leetcode103.cpp      # LeetCode 103. Binary Tree Zigzag Level Order Traversal（锯齿层序：deque 两端配 bool dir 交替读写——dir=true 从队尾吃、孩子先左后右 push_front；dir=false 从队首吃、孩子先右后左 push_back；每轮 n=q.size() 先定住本层人数，吃完 flip dir）
 ├── 2026-12-16/
 │   └── leetcode530.cpp      # LeetCode 530. Minimum Absolute Difference in BST（DFS 后序带回子树最小/最大值 mn、mx：BST 中序有序，最小差值只可能出现在「左子树内部」「根与左子树最大」「根与右子树最小」「右子树内部」四处，边递归边用 min(res, root->val-lmx) / min(res, rmn-root->val) 更新；res 初值 INT_MAX，单节点树返回 INT_MAX）
+├── 2026-12-17/
+│   └── leetcode230.cpp      # LeetCode 230. Kth Smallest Element in a BST（中序递归 dfs 走 BST：先往左子树找，回头 n++ 计已访问节点数，n==k 时记下 root->val 并返回 true 一路短路；否则再进右子树。返回 bool 让命中后上层不再访问右子树，入口 n=0 重置）
 ├── .vscode/
 │   └── tasks.json           # VS Code 构建任务（clang++）
 ├── .gitignore
@@ -385,6 +387,7 @@ printf 'ab\ncde\n' | ./leetcode1768   # 或者管道喂输入
 | 2026-12-14 | [102. Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/) |
 | 2026-12-15 | [103. Binary Tree Zigzag Level Order Traversal](https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/) |
 | 2026-12-16 | [530. Minimum Absolute Difference in BST](https://leetcode.com/problems/minimum-absolute-difference-in-bst/) |
+| 2026-12-17 | [230. Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) |
 
 ## 提交习惯
 
