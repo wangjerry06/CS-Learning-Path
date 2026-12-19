@@ -277,6 +277,8 @@ CS-Learning-Path/
 │   └── leetcode230.cpp      # LeetCode 230. Kth Smallest Element in a BST（中序递归 dfs 走 BST：先往左子树找，回头 n++ 计已访问节点数，n==k 时记下 root->val 并返回 true 一路短路；否则再进右子树。返回 bool 让命中后上层不再访问右子树，入口 n=0 重置）
 ├── 2026-12-18/
 │   └── leetcode130.cpp      # LeetCode 130. Surrounded Regions（从四条边上的 'O' 出发 BFS，把与边界连通的 'O' 全标成 'S'；最后扫一遍：'S' 还原成 'O'，剩余的 'O' 改成 'X'）
+├── 2026-12-19/
+│   └── leetcode133.cpp      # LeetCode 133. Clone Graph（哈希表 m 记「原节点→副本」，递归 dfs 建副本的邻接表；先 m[node]=fresh 登记根再下钻，每个邻居若未登记就先建空副本入表再递归——「先登记，再递归」挡住回边成环的无限递归。入口 m.clear() 清残留）
 ├── .vscode/
 │   └── tasks.json           # VS Code 构建任务（clang++）
 ├── .gitignore
@@ -391,6 +393,7 @@ printf 'ab\ncde\n' | ./leetcode1768   # 或者管道喂输入
 | 2026-12-16 | [530. Minimum Absolute Difference in BST](https://leetcode.com/problems/minimum-absolute-difference-in-bst/) |
 | 2026-12-17 | [230. Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) |
 | 2026-12-18 | [130. Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) |
+| 2026-12-19 | [133. Clone Graph](https://leetcode.com/problems/clone-graph/) |
 
 ## 提交习惯
 
