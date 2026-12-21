@@ -279,6 +279,8 @@ CS-Learning-Path/
 │   └── leetcode130.cpp      # LeetCode 130. Surrounded Regions（从四条边上的 'O' 出发 BFS，把与边界连通的 'O' 全标成 'S'；最后扫一遍：'S' 还原成 'O'，剩余的 'O' 改成 'X'）
 ├── 2026-12-19/
 │   └── leetcode133.cpp      # LeetCode 133. Clone Graph（哈希表 m 记「原节点→副本」，递归 dfs 建副本的邻接表；先 m[node]=fresh 登记根再下钻，每个邻居若未登记就先建空副本入表再递归——「先登记，再递归」挡住回边成环的无限递归。入口 m.clear() 清残留）
+├── 2026-12-21/
+│   └── leetcode339.cpp      # LeetCode 399. Evaluate Division（除法求值；文件名误写成 leetcode339.cpp，内容实为 399）（带权无向图：a→b 边权 values[i]、b→a 边权 1/values[i]；每次查询先查两个变量是否在表内，再 DFS 找 target，命中后沿回溯把边权连乘 res*=w，找不到返回 -1.0。vis 和 res 每次查询重置，a==b 得 1.0）
 ├── .vscode/
 │   └── tasks.json           # VS Code 构建任务（clang++）
 ├── .gitignore
@@ -394,6 +396,7 @@ printf 'ab\ncde\n' | ./leetcode1768   # 或者管道喂输入
 | 2026-12-17 | [230. Kth Smallest Element in a BST](https://leetcode.com/problems/kth-smallest-element-in-a-bst/) |
 | 2026-12-18 | [130. Surrounded Regions](https://leetcode.com/problems/surrounded-regions/) |
 | 2026-12-19 | [133. Clone Graph](https://leetcode.com/problems/clone-graph/) |
+| 2026-12-21 | [399. Evaluate Division](https://leetcode.com/problems/evaluate-division/) |
 
 ## 提交习惯
 
