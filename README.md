@@ -285,6 +285,8 @@ CS-Learning-Path/
 │   └── leetcode207.cpp      # LeetCode 207. Course Schedule（课程表；拓扑排序 Kahn：graph[v[1]].push_back(v[0]) 建「修完先修课才能修的课」图，indegree 记每门课还差几门先修；入度 0 的课入队，BFS 弹出后把后继入度减 1，减到 0 即入队；最后 nums 全为 1 才算修得完，有环则剩下的课进不了队）
 ├── 2026-12-23/
 │   └── leetcode210.cpp      # LeetCode 210. Course Schedule II（课程表 II；拓扑排序：反复从 0 扫到 n-1，每轮把「入度为 0 且未访问」的课标 visited、把它的后继入度各减 1 并追加进 res；一轮下来一节课都没新增说明剩下的课成环，直接返回空；直到收满 n 门课返回 res）
+├── 2026-12-24/
+│   └── leetcode94.cpp       # LeetCode 94. Binary Tree Inorder Traversal（中序遍历：递归 inorder，空节点直接 return，先左子树、再记 root->val、再右子树；结果累到成员 vector<int> res，inorderTraversal 返回它）
 ├── .vscode/
 │   └── tasks.json           # VS Code 构建任务（clang++）
 ├── .gitignore
@@ -403,6 +405,7 @@ printf 'ab\ncde\n' | ./leetcode1768   # 或者管道喂输入
 | 2026-12-21 | [399. Evaluate Division](https://leetcode.com/problems/evaluate-division/) |
 | 2026-12-22 | [207. Course Schedule](https://leetcode.com/problems/course-schedule/) |
 | 2026-12-23 | [210. Course Schedule II](https://leetcode.com/problems/course-schedule-ii/) |
+| 2026-12-24 | [94. Binary Tree Inorder Traversal](https://leetcode.com/problems/binary-tree-inorder-traversal/) |
 
 ## 提交习惯
 
