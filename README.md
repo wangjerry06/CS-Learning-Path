@@ -299,8 +299,11 @@ CS-Learning-Path/
 │       │   └── leetcode909fail.cpp  # 909 的贪心失败尝试：不按步数 BFS，而是每轮尽量往 6 步内最远的格子跳，遇蛇/梯直接改跳目标格；贪心无法保证最少步数，留作对照
 │       ├── 27/
 │       │   └── leetcode9.cpp  # LeetCode 9. Palindrome Number（回文数；负数直接 false，把 x 逐位拆进 vector，首尾对称两两比较；x=0 时 vector 为空也会返回 true）
-│       └── 28/
-│           └── leetcode172.cpp  # LeetCode 172. Factorial Trailing Zeroes（阶乘后的零；循环累加 n/5、n/=5，数阶乘里因子 5 的个数，末尾零的个数就由 5 的个数决定）
+│       ├── 28/
+│       │   └── leetcode172.cpp  # LeetCode 172. Factorial Trailing Zeroes（阶乘后的零；循环累加 n/5、n/=5，数阶乘里因子 5 的个数，末尾零的个数就由 5 的个数决定）
+│       └── 29/
+│           ├── leetcode74(O(n+m).cpp  # LeetCode 74. Search a 2D Matrix（搜索二维矩阵；逐行下探 + 行内线性扫：先排除 target < matrix[0][0]，再从第 0 行往下走，停在「下一行首元素 >= target」的那一行为止，再在该行从头线性找。O(n+m) 写法，停行条件用了 < 而非 <= —— target 恰好等于某行首元素时会停在上一行，对拍 20 万例错 6720 例）
+│           └── leetcode74.cpp  # LeetCode 74. Search a 2D Matrix（搜索二维矩阵；两次二分：dicN 在行首列上二分找「首元素 <= target 的最后一行」（判据 target >= matrix[m+1][0] 走右半），再 dicM 在该行内二分找 target。O(log n + log m)）
 ├── .vscode/
 │   └── tasks.json             # VS Code 构建任务（clang++）
 ├── .gitignore
@@ -424,6 +427,7 @@ printf 'ab\ncde\n' | ./leetcode1768   # 或者管道喂输入
 | 2026-12-26 | [909. Snakes and Ladders](https://leetcode.com/problems/snakes-and-ladders/) |
 | 2026-12-27 | [9. Palindrome Number](https://leetcode.com/problems/palindrome-number/) |
 | 2026-12-28 | [172. Factorial Trailing Zeroes](https://leetcode.com/problems/factorial-trailing-zeroes/) |
+| 2026-12-29 | [74. Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/) |
 
 ## 提交习惯
 
