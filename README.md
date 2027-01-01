@@ -306,6 +306,11 @@ CS-Learning-Path/
 │       │   └── leetcode74.cpp  # LeetCode 74. Search a 2D Matrix（搜索二维矩阵；两次二分：dicN 在行首列上二分找「首元素 <= target 的最后一行」（判据 target >= matrix[m+1][0] 走右半），再 dicM 在该行内二分找 target。O(log n + log m)）
 │       └── 31/
 │           └── leetcode33.cpp  # LeetCode 33. Search in Rotated Sorted Array（搜索旋转排序数组；递归二分：dic 在有序区间内普通二分，com 先看中点在旋转的哪半边——nums[m]>nums[l] 说明左半 [l,m] 有序，target 落在 [nums[l], nums[m]] 就进 dic 否则递归右半；否则右半 [m+1,r] 有序，target 落在 [nums[m+1], nums[r]] 就进 dic 否则递归左半）
+├── 2027/                      # 按「年/月/日」归档，一天一个目录
+│   └── 01/
+│       └── 01/
+│           ├── leetcode34.cpp  # LeetCode 34. Find First and Last Position of Element in Sorted Array（在排序数组中查找元素的第一个和最后一个位置；两次独立二分：findL 找第一个 >= target 的位置再校验是否等于 target，findR 用 nums[m+1] <= target 判断右半还有没有目标、否则收左半，各 O(log n)）
+│           └── leetcode34first.cpp  # LeetCode 34. Find First and Last Position of Element in Sorted Array（首版「二分 + 分治」：dic 先看区间两端是否都已等于 target 就直接收口返回 {l,r}，再看 nums[m+1] > target 进左半、nums[m] < target 进右半，否则目标横跨中点，分别递归左右两半、取左半的第一个与右半的最后一个拼答案）
 ├── .vscode/
 │   └── tasks.json             # VS Code 构建任务（clang++）
 ├── .gitignore
@@ -431,6 +436,7 @@ printf 'ab\ncde\n' | ./leetcode1768   # 或者管道喂输入
 | 2026-12-28 | [172. Factorial Trailing Zeroes](https://leetcode.com/problems/factorial-trailing-zeroes/) |
 | 2026-12-29 | [74. Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/) |
 | 2026-12-31 | [33. Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/) |
+| 2027-01-01 | [34. Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) |
 
 ## 提交习惯
 
