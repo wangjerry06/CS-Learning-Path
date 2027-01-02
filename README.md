@@ -308,9 +308,11 @@ CS-Learning-Path/
 │           └── leetcode33.cpp  # LeetCode 33. Search in Rotated Sorted Array（搜索旋转排序数组；递归二分：dic 在有序区间内普通二分，com 先看中点在旋转的哪半边——nums[m]>nums[l] 说明左半 [l,m] 有序，target 落在 [nums[l], nums[m]] 就进 dic 否则递归右半；否则右半 [m+1,r] 有序，target 落在 [nums[m+1], nums[r]] 就进 dic 否则递归左半）
 ├── 2027/                      # 按「年/月/日」归档，一天一个目录
 │   └── 01/
-│       └── 01/
-│           ├── leetcode34.cpp  # LeetCode 34. Find First and Last Position of Element in Sorted Array（在排序数组中查找元素的第一个和最后一个位置；两次独立二分：findL 找第一个 >= target 的位置再校验是否等于 target，findR 用 nums[m+1] <= target 判断右半还有没有目标、否则收左半，各 O(log n)）
-│           └── leetcode34first.cpp  # LeetCode 34. Find First and Last Position of Element in Sorted Array（首版「二分 + 分治」：dic 先看区间两端是否都已等于 target 就直接收口返回 {l,r}，再看 nums[m+1] > target 进左半、nums[m] < target 进右半，否则目标横跨中点，分别递归左右两半、取左半的第一个与右半的最后一个拼答案）
+│       ├── 01/
+│       │   ├── leetcode34.cpp  # LeetCode 34. Find First and Last Position of Element in Sorted Array（在排序数组中查找元素的第一个和最后一个位置；两次独立二分：findL 找第一个 >= target 的位置再校验是否等于 target，findR 用 nums[m+1] <= target 判断右半还有没有目标、否则收左半，各 O(log n)）
+│       │   └── leetcode34first.cpp  # LeetCode 34. Find First and Last Position of Element in Sorted Array（首版「二分 + 分治」：dic 先看区间两端是否都已等于 target 就直接收口返回 {l,r}，再看 nums[m+1] > target 进左半、nums[m] < target 进右半，否则目标横跨中点，分别递归左右两半、取左半的第一个与右半的最后一个拼答案）
+│       └── 02/
+│           └── leetcode153.cpp  # LeetCode 153. Find Minimum in Rotated Sorted Array（寻找旋转排序数组中的最小值；二分递归：dic 在区间 [l,r] 上取中点 m，若 nums[m] >= nums[0] 说明 m 还落在前一段升序里、最小值只能在右半 [m+1,r]，否则最小值在左半 [l,m]（含 m）；l==r 时返回 nums[l]，最后与 nums[0] 取 min 兜住数组未旋转的情况）
 ├── .vscode/
 │   └── tasks.json             # VS Code 构建任务（clang++）
 ├── .gitignore
@@ -437,6 +439,7 @@ printf 'ab\ncde\n' | ./leetcode1768   # 或者管道喂输入
 | 2026-12-29 | [74. Search a 2D Matrix](https://leetcode.com/problems/search-a-2d-matrix/) |
 | 2026-12-31 | [33. Search in Rotated Sorted Array](https://leetcode.com/problems/search-in-rotated-sorted-array/) |
 | 2027-01-01 | [34. Find First and Last Position of Element in Sorted Array](https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/) |
+| 2027-01-02 | [153. Find Minimum in Rotated Sorted Array](https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/) |
 
 ## 提交习惯
 
